@@ -496,191 +496,233 @@
 					<AcceptsMouse val="false"/>
 				</Frame>
 			</Frame>
-			<Frame type="CheckBox" name="MenuChat" template="_Sinonis/SinonisMenuRowTemplate">
+			<Frame type="Frame" name="MenuChat">
 				<Anchor side="Top" relative="$parent" pos="Min" offset="154"/>
 				<Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
 				<Anchor side="Right" relative="$parent" pos="Min" offset="288"/>
 				<Height val="26"/>
-				<Toggled val="false"/>
-				<Tooltip val="@Sinonis/Menu/Tip/Chat"/>
-				<Frame type="Button" name="Button">
+				<Frame type="Image" name="Box">
+					<Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+					<Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
 					<Width val="22"/>
 					<Height val="22"/>
-					<Shortcut val="#Hotkey - Sinonis Chat"/>
+					<Texture val="@UI/Storm_Checkbox_Normal"/>
+					<AcceptsMouse val="false"/>
 				</Frame>
-				<Frame type="Image" name="ShownMark">
-					<Anchor relative="$parent/Button"/>
+				<Frame type="Image" name="Tick">
+					<Anchor relative="$parent/Box"/>
 					<Texture val="@UI/Storm_Checkbox_CheckMark"/>
 					<AcceptsMouse val="false"/>
 				</Frame>
-				<Frame type="Image" name="CheckImage">
-					<Alpha val="0"/>
-					<Animation name="Apply">
-						<Event event="OnShown" action="DirectionForward,Play"/>
-						<Event event="OnHidden" action="DirectionReverse,Play"/>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/FullscreenUpperContainer/ChatDisplay">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Visibility" end="Pause" frame="$parent/ShownMark">
-							<Key type="Bool" time="0" value="true"/>
-							<Key type="Bool" time="0.01" value="false"/>
-						</Controller>
-					</Animation>
-				</Frame>
 				<Frame type="Label" name="Label">
+					<Anchor side="Top" relative="$parent/Box" pos="Min" offset="0"/>
+					<Anchor side="Bottom" relative="$parent/Box" pos="Max" offset="0"/>
+					<Anchor side="Left" relative="$parent/Box" pos="Max" offset="8"/>
+					<Anchor side="Right" relative="$parent" pos="Max" offset="-80"/>
 					<Style val="SinonisCoreBarLabel"/>
 					<Text val="@Sinonis/Menu/Chat"/>
+					<AcceptsMouse val="false"/>
 				</Frame>
 				<Frame type="Label" name="Key">
-					<Anchor side="Top" relative="$parent/Button" pos="Min" offset="0"/>
-					<Anchor side="Bottom" relative="$parent/Button" pos="Max" offset="0"/>
+					<Anchor side="Top" relative="$parent/Box" pos="Min" offset="0"/>
+					<Anchor side="Bottom" relative="$parent/Box" pos="Max" offset="0"/>
 					<Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
 					<Width val="80"/>
 					<Style val="SinonisMenuKeyLabel"/>
 					<Text val="Ctrl+Alt+3"/>
 					<AcceptsMouse val="false"/>
 				</Frame>
+				<Frame type="Button" name="ClickHide">
+					<Anchor relative="$parent"/>
+					<Tooltip val="@Sinonis/Menu/Tip/Chat"/>
+					<Shortcut val="#Hotkey - Sinonis Chat"/>
+					<Visible val="true"/>
+					<Animation name="Set">
+						<Event event="OnClick" action="Restart,Play"/>
+						<Controller type="Visibility" end="Pause" frame="$SINONIS_AHLI_CHAT">
+							<Key type="Bool" time="0" value="true"/>
+						</Controller>
+					</Animation>
+				</Frame>
+				<Frame type="Button" name="ClickShow">
+					<Anchor relative="$parent"/>
+					<Tooltip val="@Sinonis/Menu/Tip/Chat"/>
+					<Shortcut val="#Hotkey - Sinonis Chat"/>
+					<Visible val="false"/>
+					<Animation name="Set">
+						<Event event="OnClick" action="Restart,Play"/>
+						<Controller type="Visibility" end="Pause" frame="$SINONIS_AHLI_CHAT">
+							<Key type="Bool" time="0" value="false"/>
+						</Controller>
+					</Animation>
+				</Frame>
+				<!-- tick and the live button follow Ahli's switch, whoever flipped it -->
+				<StateGroup name="SinonisSync">
+					<DefaultState val="Shown"/>
+					<State name="Hidden">
+						<When type="Property" frame="$SINONIS_AHLI_CHAT" visible="true"/>
+						<Action type="SetProperty" frame="Tick" visible="false"/>
+						<Action type="SetProperty" frame="ClickHide" visible="false"/>
+						<Action type="SetProperty" frame="ClickShow" visible="true"/>
+					</State>
+					<State name="Shown">
+						<Action type="SetProperty" frame="Tick" visible="true"/>
+						<Action type="SetProperty" frame="ClickHide" visible="true"/>
+						<Action type="SetProperty" frame="ClickShow" visible="false"/>
+					</State>
+				</StateGroup>
 			</Frame>
-			<Frame type="CheckBox" name="MenuReplay" template="_Sinonis/SinonisMenuRowTemplate">
+			<Frame type="Frame" name="MenuReplay">
 				<Anchor side="Top" relative="$parent" pos="Min" offset="182"/>
 				<Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
 				<Anchor side="Right" relative="$parent" pos="Min" offset="288"/>
 				<Height val="26"/>
-				<Toggled val="false"/>
-				<Tooltip val="@Sinonis/Menu/Tip/Replay"/>
-				<Frame type="Button" name="Button">
+				<Frame type="Image" name="Box">
+					<Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+					<Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
 					<Width val="22"/>
 					<Height val="22"/>
-					<Shortcut val="#Hotkey - Sinonis Replay Controls"/>
+					<Texture val="@UI/Storm_Checkbox_Normal"/>
+					<AcceptsMouse val="false"/>
 				</Frame>
-				<Frame type="Image" name="ShownMark">
-					<Anchor relative="$parent/Button"/>
+				<Frame type="Image" name="Tick">
+					<Anchor relative="$parent/Box"/>
 					<Texture val="@UI/Storm_Checkbox_CheckMark"/>
 					<AcceptsMouse val="false"/>
 				</Frame>
-				<Frame type="Image" name="CheckImage">
-					<Alpha val="0"/>
-					<Animation name="Apply">
-						<Event event="OnShown" action="DirectionForward,Play"/>
-						<Event event="OnHidden" action="DirectionReverse,Play"/>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/FullscreenUpperContainer/ObserverPanelMovingContainer">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Visibility" end="Pause" frame="$parent/ShownMark">
-							<Key type="Bool" time="0" value="true"/>
-							<Key type="Bool" time="0.01" value="false"/>
-						</Controller>
-					</Animation>
-				</Frame>
 				<Frame type="Label" name="Label">
+					<Anchor side="Top" relative="$parent/Box" pos="Min" offset="0"/>
+					<Anchor side="Bottom" relative="$parent/Box" pos="Max" offset="0"/>
+					<Anchor side="Left" relative="$parent/Box" pos="Max" offset="8"/>
+					<Anchor side="Right" relative="$parent" pos="Max" offset="-80"/>
 					<Style val="SinonisCoreBarLabel"/>
 					<Text val="@Sinonis/Menu/Replay"/>
+					<AcceptsMouse val="false"/>
 				</Frame>
 				<Frame type="Label" name="Key">
-					<Anchor side="Top" relative="$parent/Button" pos="Min" offset="0"/>
-					<Anchor side="Bottom" relative="$parent/Button" pos="Max" offset="0"/>
+					<Anchor side="Top" relative="$parent/Box" pos="Min" offset="0"/>
+					<Anchor side="Bottom" relative="$parent/Box" pos="Max" offset="0"/>
 					<Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
 					<Width val="80"/>
 					<Style val="SinonisMenuKeyLabel"/>
 					<Text val="Ctrl+Alt+4"/>
 					<AcceptsMouse val="false"/>
 				</Frame>
+				<Frame type="Button" name="ClickHide">
+					<Anchor relative="$parent"/>
+					<Tooltip val="@Sinonis/Menu/Tip/Replay"/>
+					<Shortcut val="#Hotkey - Sinonis Replay Controls"/>
+					<Visible val="true"/>
+					<Animation name="Set">
+						<Event event="OnClick" action="Restart,Play"/>
+						<Controller type="Visibility" end="Pause" frame="$SINONIS_AHLI_TOOLS">
+							<Key type="Bool" time="0" value="false"/>
+						</Controller>
+					</Animation>
+				</Frame>
+				<Frame type="Button" name="ClickShow">
+					<Anchor relative="$parent"/>
+					<Tooltip val="@Sinonis/Menu/Tip/Replay"/>
+					<Shortcut val="#Hotkey - Sinonis Replay Controls"/>
+					<Visible val="false"/>
+					<Animation name="Set">
+						<Event event="OnClick" action="Restart,Play"/>
+						<Controller type="Visibility" end="Pause" frame="$SINONIS_AHLI_TOOLS">
+							<Key type="Bool" time="0" value="true"/>
+						</Controller>
+					</Animation>
+				</Frame>
+				<!-- tick and the live button follow Ahli's switch, whoever flipped it -->
+				<StateGroup name="SinonisSync">
+					<DefaultState val="Shown"/>
+					<State name="Hidden">
+						<When type="Property" frame="$SINONIS_AHLI_TOOLS" visible="false"/>
+						<Action type="SetProperty" frame="Tick" visible="false"/>
+						<Action type="SetProperty" frame="ClickHide" visible="false"/>
+						<Action type="SetProperty" frame="ClickShow" visible="true"/>
+					</State>
+					<State name="Shown">
+						<Action type="SetProperty" frame="Tick" visible="true"/>
+						<Action type="SetProperty" frame="ClickHide" visible="true"/>
+						<Action type="SetProperty" frame="ClickShow" visible="false"/>
+					</State>
+				</StateGroup>
 			</Frame>
-			<Frame type="CheckBox" name="MenuSelection" template="_Sinonis/SinonisMenuRowTemplate">
+			<Frame type="Frame" name="MenuSelection">
 				<Anchor side="Top" relative="$parent" pos="Min" offset="210"/>
 				<Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
 				<Anchor side="Right" relative="$parent" pos="Min" offset="288"/>
 				<Height val="26"/>
-				<Toggled val="false"/>
-				<Tooltip val="@Sinonis/Menu/Tip/Selection"/>
-				<Frame type="Button" name="Button">
+				<Frame type="Image" name="Box">
+					<Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+					<Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
 					<Width val="22"/>
 					<Height val="22"/>
-					<Shortcut val="#Hotkey - Sinonis Unit Info"/>
+					<Texture val="@UI/Storm_Checkbox_Normal"/>
+					<AcceptsMouse val="false"/>
 				</Frame>
-				<Frame type="Image" name="ShownMark">
-					<Anchor relative="$parent/Button"/>
+				<Frame type="Image" name="Tick">
+					<Anchor relative="$parent/Box"/>
 					<Texture val="@UI/Storm_Checkbox_CheckMark"/>
 					<AcceptsMouse val="false"/>
 				</Frame>
-				<Frame type="Image" name="CheckImage">
-					<Alpha val="0"/>
-					<Animation name="Apply">
-						<Event event="OnShown" action="DirectionForward,Play"/>
-						<Event event="OnHidden" action="DirectionReverse,Play"/>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/PortraitPanelContainer">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/SelectionUnitStatusPanel">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/SelectionUnitStatusPanelTopOverlay">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Visibility" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/UnitInfoToggle/UnitInfoToggle">
-							<Key type="Bool" time="0" value="false"/>
-							<Key type="Bool" time="0.01" value="true"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/HeroConsolePanel">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/HeroBuffDebuffPanel">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/CommandPanel">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/HeroCharacterSheetPanelContainer">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/UnitSelectionInfoVerticalPositionControl">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/HeroSpecificBackgroundStatusContainer">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/HeroSpecificStatusContainer">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsoleUIContainer/HeroSpecificFullUIModContainer">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/UIContainer/ConsolePanel/HeroSpecificCommandCardStatusContainer">
-							<Key type="Curve" time="0" value="255"/>
-							<Key type="Curve" time="0.01" value="0"/>
-						</Controller>
-						<Controller type="Visibility" end="Pause" frame="$parent/ShownMark">
-							<Key type="Bool" time="0" value="true"/>
-							<Key type="Bool" time="0.01" value="false"/>
-						</Controller>
-					</Animation>
-				</Frame>
 				<Frame type="Label" name="Label">
+					<Anchor side="Top" relative="$parent/Box" pos="Min" offset="0"/>
+					<Anchor side="Bottom" relative="$parent/Box" pos="Max" offset="0"/>
+					<Anchor side="Left" relative="$parent/Box" pos="Max" offset="8"/>
+					<Anchor side="Right" relative="$parent" pos="Max" offset="-80"/>
 					<Style val="SinonisCoreBarLabel"/>
 					<Text val="@Sinonis/Menu/Selection"/>
+					<AcceptsMouse val="false"/>
 				</Frame>
 				<Frame type="Label" name="Key">
-					<Anchor side="Top" relative="$parent/Button" pos="Min" offset="0"/>
-					<Anchor side="Bottom" relative="$parent/Button" pos="Max" offset="0"/>
+					<Anchor side="Top" relative="$parent/Box" pos="Min" offset="0"/>
+					<Anchor side="Bottom" relative="$parent/Box" pos="Max" offset="0"/>
 					<Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
 					<Width val="80"/>
 					<Style val="SinonisMenuKeyLabel"/>
 					<Text val="Ctrl+Alt+5"/>
 					<AcceptsMouse val="false"/>
 				</Frame>
+				<Frame type="Button" name="ClickHide">
+					<Anchor relative="$parent"/>
+					<Tooltip val="@Sinonis/Menu/Tip/Selection"/>
+					<Shortcut val="#Hotkey - Sinonis Unit Info"/>
+					<Visible val="true"/>
+					<Animation name="Set">
+						<Event event="OnClick" action="Restart,Play"/>
+						<Controller type="Visibility" end="Pause" frame="$SINONIS_AHLI_UNIT">
+							<Key type="Bool" time="0" value="true"/>
+						</Controller>
+					</Animation>
+				</Frame>
+				<Frame type="Button" name="ClickShow">
+					<Anchor relative="$parent"/>
+					<Tooltip val="@Sinonis/Menu/Tip/Selection"/>
+					<Shortcut val="#Hotkey - Sinonis Unit Info"/>
+					<Visible val="false"/>
+					<Animation name="Set">
+						<Event event="OnClick" action="Restart,Play"/>
+						<Controller type="Visibility" end="Pause" frame="$SINONIS_AHLI_UNIT">
+							<Key type="Bool" time="0" value="false"/>
+						</Controller>
+					</Animation>
+				</Frame>
+				<!-- tick and the live button follow Ahli's switch, whoever flipped it -->
+				<StateGroup name="SinonisSync">
+					<DefaultState val="Shown"/>
+					<State name="Hidden">
+						<When type="Property" frame="$SINONIS_AHLI_UNIT" visible="true"/>
+						<Action type="SetProperty" frame="Tick" visible="false"/>
+						<Action type="SetProperty" frame="ClickHide" visible="false"/>
+						<Action type="SetProperty" frame="ClickShow" visible="true"/>
+					</State>
+					<State name="Shown">
+						<Action type="SetProperty" frame="Tick" visible="true"/>
+						<Action type="SetProperty" frame="ClickHide" visible="true"/>
+						<Action type="SetProperty" frame="ClickShow" visible="false"/>
+					</State>
+				</StateGroup>
 			</Frame>
 			<Frame type="CheckBox" name="MenuEvents" template="_Sinonis/SinonisMenuRowTemplate">
 				<Anchor side="Top" relative="$parent" pos="Min" offset="238"/>

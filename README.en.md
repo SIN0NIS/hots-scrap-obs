@@ -56,6 +56,8 @@ Every row has a hotkey, written at its right end:
 - Top bar mode (Basic, Skills, Talents, Skills + talents, Simple, No heroes) = **Ctrl+Shift+1–6**
 - Bottom stats: none = **Ctrl+Alt+0**
 
+Chat, replay controls and unit info share Ahli's own switches (Ctrl+Shift+C · Ctrl+Shift+O · Ctrl+Alt+K), so the menu ticks follow whichever key you use.
+
 Drag the cross left of the chat input to move the chat (with the game's chat-move-button option on).
 
 ### Screen

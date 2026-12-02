@@ -20,18 +20,13 @@ MENU = [
     ("Top", "상단바", "상단 영웅 개요(점수·타이머)·맵 점수판·경험치 바·시간·팀 이름", True, None, "fade",
      [f"{UU}/ObserverHeroOverviewPanel", f"{UU}/TeamPanel", "$LeftTeamXpBar", "$RightTeamXpBar", f"{UU}/TimePanel", f"{UU}/ObserverTeamNamePanel"]),
     ("Minimap", "미니맵", "미니맵", True, None, "fade", [f"{UC}/MinimapPanel"]),
-    ("Chat", "채팅창", "채팅창", True, None, "fade", [f"{UU}/ChatDisplay"]),
-    ("Replay", "리플레이 컨트롤", "리플레이 컨트롤 박스 (관전·리플레이 조절바)", True, None, "fade", [f"{UU}/ObserverPanelMovingContainer"]),
-    ("Selection", "유닛 정보", "좌하단 선택 유닛 정보 (초상화·이름·체력·공격력·기술·버프·영웅 전용 칸)", True, None, "fade",
-     [f"{UC}/PortraitPanelContainer", f"{UC}/SelectionUnitStatusPanel", f"{UC}/SelectionUnitStatusPanelTopOverlay",
-      # Ahli's own unit-info switch (its hotkey's ToggleControl): shown = slides the panel 1200 down, off screen.
-      # Unit status bars ignore a parent fade (thin lines stayed) and the game re-shows the panel itself, so the
-      # fade alone is not enough; driving this switch is the path Ahli's hotkey already uses.
-      f"visinv:{UC}/UnitInfoToggle/UnitInfoToggle",
-      f"{UC}/HeroConsolePanel", f"{UC}/HeroBuffDebuffPanel", f"{UC}/CommandPanel", f"{UC}/HeroCharacterSheetPanelContainer",
-      f"{UC}/UnitSelectionInfoVerticalPositionControl", f"{UC}/HeroSpecificBackgroundStatusContainer",
-      f"{UC}/HeroSpecificStatusContainer", f"{UC}/HeroSpecificFullUIModContainer",
-      "UIContainer/ConsolePanel/HeroSpecificCommandCardStatusContainer"]),
+    # synced rows: the state lives in Ahli's own hotkey switch, so Ahli's keys and its settings box move the tick too
+    # ("sync", [handle, row is "shown" while the switch is visible])
+    ("Chat", "채팅창", "채팅창 (Ahli 단축키 Ctrl+Shift+C 와 같은 스위치)", True, None, "sync", ["$SINONIS_AHLI_CHAT", False]),
+    ("Replay", "리플레이 컨트롤", "리플레이 컨트롤 박스 (Ahli 단축키 Ctrl+Shift+O 와 같은 스위치)", True, None, "sync",
+     ["$SINONIS_AHLI_TOOLS", True]),
+    ("Selection", "유닛 정보", "좌하단 선택 유닛 정보 (Ahli 단축키 Ctrl+Alt+K 와 같은 스위치)", True, None, "sync",
+     ["$SINONIS_AHLI_UNIT", False]),
     ("Events", "알림·킬 로그", "화면 위·좌·우에 뜨는 알림: 파괴·오브젝트, Ahli 알림, 토스트, 목표, 아나운서, 킬 로그", True, None, "fade",
      [f"{UL}/GameNotificationsPanel", f"{UU}/NotificationsPanel", f"{UU}/ToastPanel", f"{UU}/ObjectiveDisplay",
       f"{UU}/TalkerPanel", f"{UU}/LogMessagePanel", f"{UU}/DirectiveDisplay", "$KillLogPanel"]),
@@ -296,6 +291,69 @@ for item in MENU:
     cid, label, tip, shown, hotkey, kind, targets = item
     strings[f"Sinonis/Menu/{cid}"] = label
     strings[f"Sinonis/Menu/Tip/{cid}"] = tip
+    if kind == "sync":
+        owner, shown_vis = targets
+        on, off = ("true", "false") if shown_vis else ("false", "true")   # switch visibility when shown / hidden
+        sc = f'\n					<Shortcut val="{hotkey}"/>' if hotkey else ""
+        def click(name, set_to, vis):
+            return f'''				<Frame type="Button" name="{name}">
+					<Anchor relative="$parent"/>
+					<Tooltip val="@Sinonis/Menu/Tip/{cid}"/>{sc}
+					<Visible val="{vis}"/>
+					<Animation name="Set">
+						<Event event="OnClick" action="Restart,Play"/>
+						<Controller type="Visibility" end="Pause" frame="{owner}">
+							<Key type="Bool" time="0" value="{set_to}"/>
+						</Controller>
+					</Animation>
+				</Frame>
+'''
+        rows.append(f'''			<Frame type="Frame" name="Menu{cid}">
+				<Anchor side="Top" relative="$parent" pos="Min" offset="{y}"/>
+				<Anchor side="Left" relative="$parent" pos="Min" offset="20"/>
+				<Anchor side="Right" relative="$parent" pos="Max" offset="-12"/>
+				<Height val="{ROW_H - 2}"/>
+				<Frame type="Image" name="Box">
+					<Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+					<Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+					<Width val="22"/>
+					<Height val="22"/>
+					<Texture val="@UI/Storm_Checkbox_Normal"/>
+					<AcceptsMouse val="false"/>
+				</Frame>
+				<Frame type="Image" name="Tick">
+					<Anchor relative="$parent/Box"/>
+					<Texture val="@UI/Storm_Checkbox_CheckMark"/>
+					<AcceptsMouse val="false"/>
+				</Frame>
+				<Frame type="Label" name="Label">
+					<Anchor side="Top" relative="$parent/Box" pos="Min" offset="0"/>
+					<Anchor side="Bottom" relative="$parent/Box" pos="Max" offset="0"/>
+					<Anchor side="Left" relative="$parent/Box" pos="Max" offset="8"/>
+					<Anchor side="Right" relative="$parent" pos="Max" offset="{-KEY_W if hotkey in KEYS else 0}"/>
+					<Style val="SinonisCoreBarLabel"/>
+					<Text val="@Sinonis/Menu/{cid}"/>
+					<AcceptsMouse val="false"/>
+				</Frame>
+{key_label(KEYS[hotkey], "$parent/Box") if hotkey in KEYS else ""}{click("ClickHide", off, "true")}{click("ClickShow", on, "false")}				<!-- tick and the live button follow Ahli's switch, whoever flipped it -->
+				<StateGroup name="SinonisSync">
+					<DefaultState val="Shown"/>
+					<State name="Hidden">
+						<When type="Property" frame="{owner}" visible="{off}"/>
+						<Action type="SetProperty" frame="Tick" visible="false"/>
+						<Action type="SetProperty" frame="ClickHide" visible="false"/>
+						<Action type="SetProperty" frame="ClickShow" visible="true"/>
+					</State>
+					<State name="Shown">
+						<Action type="SetProperty" frame="Tick" visible="true"/>
+						<Action type="SetProperty" frame="ClickHide" visible="true"/>
+						<Action type="SetProperty" frame="ClickShow" visible="false"/>
+					</State>
+				</StateGroup>
+			</Frame>
+''')
+        y += ROW_H
+        continue
     ctrls = [ctrl(kind, tg, shown) for tg in targets]
     mark = ""
     if shown:
@@ -338,7 +396,7 @@ for item in MENU:
 rows[first:] = [in_column(r, col) for r in rows[first:]]
 y = max(y_max, y)
 # footer: version, maker, credits (make_eng.py swaps the Korean lines)
-VERSION = "1.0.6"
+VERSION = "1.0.7"
 FOOT = [f"hots-scrap-obs v{VERSION} · 제작 SINONIS", "AhliObs(MIT) 기반 · Spazzo 디자인 참고", "AI(Claude) 도움을 받아 만들었어요"]
 FOOT_H = 16
 y += 8

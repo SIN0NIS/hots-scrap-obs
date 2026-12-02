@@ -264,6 +264,7 @@
 					<Frame type="ToggleControl" name="CheckImage">
 						<Anchor relative="$parent"/>
 						<Shortcut val="#Hotkey - Toggle Chat"/>
+						<Handle val="SINONIS_AHLI_CHAT"/><!-- SINONIS: the [메뉴] row reads and sets this switch -->
 						<Visible val="#ChatInitiallyHidden"/>
 						<AcceptsMouse val="false"/>
 						
@@ -395,6 +396,7 @@
 					<Frame type="ToggleControl" name="CheckImage">
 						<Anchor relative="$parent"/>
 						<Shortcut val="#Hotkey - Toggle ObserverTools"/>
+						<Handle val="SINONIS_AHLI_TOOLS"/><!-- SINONIS: the [메뉴] row reads and sets this switch -->
 						<Visible val="false"/>
 						<AcceptsMouse val="false"/>
 						
@@ -517,6 +519,7 @@
 					<Frame type="ToggleControl" name="CheckImage">
 						<Anchor relative="$parent"/>
 						<Shortcut val="#Hotkey - Toggle Unit selection UI"/>
+						<Handle val="SINONIS_AHLI_UNIT"/><!-- SINONIS: the [메뉴] row reads and sets this switch -->
 						<Visible val="#SelectedUnitInfoInitiallyHidden"/>
 						<AcceptsMouse val="false"/>
 						
@@ -531,6 +534,42 @@
 								<Controller type="Visibility" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/UnitInfoToggle/UnitInfoToggle">
 									<Key type="Bool" time="0" value="true"/>
 								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/PortraitPanelContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/SelectionUnitStatusPanel"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/SelectionUnitStatusPanelTopOverlay"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroConsolePanel"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroBuffDebuffPanel"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/CommandPanel"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroCharacterSheetPanelContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/UnitSelectionInfoVerticalPositionControl"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroSpecificBackgroundStatusContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroSpecificStatusContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroSpecificFullUIModContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsolePanel/HeroSpecificCommandCardStatusContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="0"/>
+								</Controller>
 								<Controller type="Visibility" end="Pause" frame="$parent/$parent/ButtonUnticked">
 									<Key type="Bool" time="0" value="false"/>
 								</Controller>
@@ -542,6 +581,42 @@
 								<Event event="OnHidden" action="Reset,Play"/>
 								<Controller type="Visibility" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/UnitInfoToggle/UnitInfoToggle">
 									<Key type="Bool" time="0" value="false"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/PortraitPanelContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/SelectionUnitStatusPanel"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/SelectionUnitStatusPanelTopOverlay"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroConsolePanel"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroBuffDebuffPanel"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/CommandPanel"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroCharacterSheetPanelContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/UnitSelectionInfoVerticalPositionControl"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroSpecificBackgroundStatusContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroSpecificStatusContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsoleUIContainer/HeroSpecificFullUIModContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
+								</Controller>
+								<Controller type="Fade" end="Pause" frame="$parent/$parent/$parent/$parent/$parent/$parent/$parent/ConsolePanel/HeroSpecificCommandCardStatusContainer"><!-- SINONIS -->
+									<Key type="Curve" time="0" value="255"/>
 								</Controller>
 								<Controller type="Visibility" end="Pause" frame="$parent/$parent/ButtonUnticked">
 									<Key type="Bool" time="0" value="true"/>
